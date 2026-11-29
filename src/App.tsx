@@ -37,6 +37,7 @@ import {
   PRODUCT_IMAGES,
   PRODUCT_NAME,
 } from './config/offer';
+import { removeNetlifyBadge } from './utils/removeNetlifyBadge';
 import {
   trackPageAndViewContent,
   trackPurchaseConfirmed,
@@ -46,6 +47,8 @@ export default function App() {
   const [modalTier, setModalTier] = useState<OfferTier | null>(null);
 
   useEffect(() => {
+    const disconnectObserver = removeNetlifyBadge();
+
     trackPageAndViewContent();
 
     // Dispara Purchase apenas se houver confirmação explícita na URL com identificador único de transação
@@ -59,6 +62,8 @@ export default function App() {
     if (status === 'confirmada' && transactionId) {
       trackPurchaseConfirmed(confirmedTier, transactionId);
     }
+
+    return disconnectObserver;
   }, []);
 
   const beforeItems = [
