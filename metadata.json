@@ -1,0 +1,6 @@
+{
+  "name": "Natal Sem Tédio",
+  "description": "Transforme sua ceia em momentos de diversão com 40 brincadeiras natalinas. Conheça também a Oferta Completa com quatro jogos extras para reunir familiares e amigos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
