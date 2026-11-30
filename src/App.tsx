@@ -340,9 +340,6 @@ export default function App() {
                 </h2>
                 <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-[#E7F2EC] sm:text-base">
                   <p>
-                    O Natal Sem Tédio é um kit digital de brincadeiras desenvolvido para facilitar a organização de momentos divertidos entre familiares e amigos.
-                  </p>
-                  <p>
                     Em vez de perder tempo procurando ideias, inventando regras ou preparando atividades complicadas, você terá brincadeiras organizadas, com instruções e materiais auxiliares prontos para utilizar.
                   </p>
                   <p className="font-semibold text-[#F5C542]">
@@ -375,10 +372,7 @@ export default function App() {
         <section id="brincadeiras" className="py-12 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-bold tracking-wide text-[#C51F30] sm:text-sm">
-                Produto Principal
-              </p>
-              <h2 className="mt-2 font-display text-2xl font-bold leading-[1.15] text-[#202020] sm:text-3xl lg:text-4xl">
+              <h2 className="font-display text-2xl font-bold leading-[1.15] text-[#202020] sm:text-3xl lg:text-4xl">
                 Conheça as 40 Brincadeiras Natalinas
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base">
@@ -473,10 +467,11 @@ export default function App() {
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-bold tracking-wide text-[#16833C] sm:text-sm">
-                Exclusivo da Oferta Completa
+              <p className="inline-flex items-center gap-2 rounded-lg border border-[#F5C542]/75 bg-[#14532D] px-4 py-1.5 text-xs font-bold tracking-wide text-[#F5C542] pulse-highlight sm:text-sm">
+                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Exclusivo da Oferta Completa</span>
               </p>
-              <h2 className="mt-2 font-display text-2xl font-bold leading-[1.15] text-[#202020] sm:text-3xl lg:text-4xl">
+              <h2 className="mt-3.5 font-display text-2xl font-bold leading-[1.15] text-[#202020] sm:text-3xl lg:text-4xl">
                 E a diversão não precisa acabar quando o Natal terminar...
               </h2>
               <p className="mt-3.5 text-sm leading-relaxed text-[#525252] sm:text-base">
@@ -484,15 +479,25 @@ export default function App() {
               </p>
             </div>
 
-            <div className="mt-9 grid gap-6 sm:mt-12 lg:grid-cols-2">
+            <div className="mt-9 grid gap-6 sm:mt-12 lg:grid-cols-2 lg:gap-8">
               {BONUS_ITEMS.map((bonus) => (
                 <article
                   key={bonus.id}
-                  className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#EADFC8] bg-[#FFF8E7]/55 surface-elevated sm:rounded-3xl"
+                  className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border-2 border-[#14532D]/30 bg-[#FFF2D1] shadow-[0_20px_44px_-14px_rgba(20,83,45,0.24)] transition-transform duration-200 hover:-translate-y-1 sm:rounded-3xl"
                 >
                   <div>
-                    <div className="border-b border-[#EADFC8] bg-white p-3 sm:p-4">
-                      <div className="overflow-hidden rounded-xl border border-[#EADFC8]/70 bg-white sm:rounded-2xl">
+                    <div className="flex items-center justify-between border-b-2 border-[#F5C542]/70 bg-gradient-to-r from-[#14532D] via-[#166534] to-[#14532D] px-5 py-3 sm:px-6">
+                      <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#F5C542] px-3 py-1 font-display text-xs font-bold tracking-wider text-[#202020] sm:text-sm">
+                        <Gift className="h-3.5 w-3.5 shrink-0 text-[#C51F30]" aria-hidden="true" />
+                        <span>{bonus.code}</span>
+                      </span>
+                      <span className="text-xs font-bold tracking-wide text-[#F5C542]">
+                        Oferta Completa
+                      </span>
+                    </div>
+
+                    <div className="border-b-2 border-[#E7D4A6] bg-[#FFF8E7] p-3 sm:p-4">
+                      <div className="overflow-hidden rounded-xl border border-[#DFC996] bg-white sm:rounded-2xl">
                         <ResilientImage
                           src={bonus.image}
                           alt={bonus.imageAlt}
@@ -503,18 +508,15 @@ export default function App() {
 
                     <div className="p-5 sm:p-7">
                       <div className="text-center sm:text-left">
-                        <p className="text-xs font-bold tracking-wide text-[#C51F30]">
-                          {bonus.code}
-                        </p>
-                        <h3 className="mt-1 font-display text-2xl font-bold text-[#202020]">
+                        <h3 className="font-display text-2xl font-bold text-[#202020]">
                           {bonus.title}
                         </h3>
-                        <p className="mt-0.5 text-sm font-semibold text-[#14532D]">
+                        <p className="mt-0.5 text-sm font-bold text-[#C51F30]">
                           {bonus.subtitle}
                         </p>
                       </div>
 
-                      <div className="mt-4 space-y-2.5 text-left text-sm leading-relaxed text-[#525252]">
+                      <div className="mt-4 space-y-2.5 text-left text-sm leading-relaxed text-[#3A3A3A]">
                         {bonus.description.map((paragraph) => (
                           <p key={paragraph}>{paragraph}</p>
                         ))}
@@ -522,12 +524,12 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="border-t border-[#EADFC8] bg-white px-5 py-4 sm:px-7 sm:py-5">
+                  <div className="border-t-2 border-[#E7D4A6] bg-[#FBE5AE]/65 px-5 py-4 sm:px-7 sm:py-5">
                     <ul className="grid gap-2 text-left text-xs font-semibold text-[#202020] sm:grid-cols-2 sm:text-sm">
                       {bonus.highlights.map((highlight) => (
                         <li key={highlight} className="flex items-start gap-2">
                           <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 text-[#16833C]"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#14532D]"
                             aria-hidden="true"
                           />
                           <span>{highlight}</span>
@@ -559,10 +561,7 @@ export default function App() {
         <section className="py-12 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-bold tracking-wide text-[#C51F30] sm:text-sm">
-                Passo a passo
-              </p>
-              <h2 className="mt-2 font-display text-2xl font-bold leading-[1.15] text-[#202020] sm:text-3xl lg:text-4xl">
+              <h2 className="font-display text-2xl font-bold leading-[1.15] text-[#202020] sm:text-3xl lg:text-4xl">
                 Começar a diversão é muito mais fácil do que você imagina!
               </h2>
             </div>
