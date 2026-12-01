@@ -2,8 +2,8 @@
  * Configuração centralizada das ofertas, links de checkout Pepper e rastreamento.
  */
 
-export const CHECKOUT_BASICO = 'INSERIR_LINK_PEPPER_OFERTA_BASICA';
-export const CHECKOUT_COMPLETO = 'INSERIR_LINK_PEPPER_OFERTA_COMPLETA';
+export const CHECKOUT_BASICO = 'https://go.pepperpay.com.br/ppxw0';
+export const CHECKOUT_COMPLETO = 'https://go.pepperpay.com.br/lutgr';
 
 export type OfferTier = 'basica' | 'completa';
 
