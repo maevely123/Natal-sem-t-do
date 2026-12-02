@@ -247,29 +247,8 @@ export default function App() {
         {/* SEÇÃO 5 — IDENTIFICAÇÃO COM O PROBLEMA */}
         <section className="bg-white py-12 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
-            <div className="mx-auto max-w-3xl text-center">
-              <h2 className="font-display text-2xl font-bold leading-[1.15] text-[#202020] sm:text-3xl lg:text-4xl">
-                O Natal acontece uma vez por ano. Por que deixar essa noite passar como qualquer outra?
-              </h2>
-
-              <div className="mt-5 space-y-3 text-sm leading-relaxed text-[#525252] sm:text-base">
-                <p>
-                  A comida está pronta, a família está reunida e os presentes já foram entregues.
-                </p>
-                <p>
-                  Mas, depois de algum tempo, algumas pessoas ficam no celular, outras se dispersam e aquela noite tão esperada começa a perder a animação.
-                </p>
-                <p className="font-semibold text-[#14532D]">
-                  E se, neste Natal, fosse diferente?
-                </p>
-                <p>
-                  Imagine crianças, adultos, pais, avós e amigos participando de brincadeiras, competindo, contando histórias e dando tantas risadas que ninguém tenha pressa de ir embora.
-                </p>
-              </div>
-            </div>
-
             {/* Contraste ANTES vs DEPOIS */}
-            <div className="mt-9 grid gap-5 sm:mt-12 md:grid-cols-2 md:gap-7">
+            <div className="grid gap-5 md:grid-cols-2 md:gap-7">
               <div className="min-w-0 rounded-2xl border border-[#EADFC8] bg-[#FFF8E7]/70 p-5 sm:rounded-3xl sm:p-7">
                 <div className="flex items-center justify-between border-b border-[#EADFC8] pb-3">
                   <span className="font-display text-lg font-bold text-[#C51F30]">
