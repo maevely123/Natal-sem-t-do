@@ -34,11 +34,8 @@ export const PRODUCT_CURRENCY = 'BRL';
 
 /**
  * Rastreamento Meta Pixel (Facebook / Instagram Ads).
- * Preencha com o ID numérico real do seu Pixel (ex: '123456789012345').
- * Enquanto permanecer vazio, os scripts externos não serão injetados e os eventos
- * ficarão preparados sem gerar erros de console.
  */
-export const META_PIXEL_ID = '';
+export const META_PIXEL_ID = '1681818133396115';
 
 export function isPlaceholderCheckoutUrl(url: string): boolean {
   const trimmed = url.trim();

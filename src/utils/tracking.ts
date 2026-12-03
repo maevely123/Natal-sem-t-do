@@ -21,9 +21,10 @@ declare global {
 
 let pixelInitialized = false;
 let pageViewTracked = false;
+let viewContentTracked = false;
 
 /**
- * Inicializa o Meta Pixel somente quando META_PIXEL_ID contiver um ID numérico válido.
+ * Garante que o Meta Pixel esteja inicializado sem duplicar o carregamento já feito no index.html.
  */
 export function initMetaPixel(): void {
   if (typeof window === 'undefined' || pixelInitialized) return;
@@ -32,27 +33,31 @@ export function initMetaPixel(): void {
     return;
   }
 
-  if (!window.fbq) {
-    const n: any = function (...args: unknown[]) {
-      if (n.callMethod) {
-        n.callMethod(...args);
-      } else {
-        n.queue.push(args);
-      }
-    };
-    if (!window._fbq) window._fbq = n;
-    n.push = n;
-    n.loaded = true;
-    n.version = '2.0';
-    n.queue = [];
-    window.fbq = n;
-
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-    const firstScript = document.getElementsByTagName('script')[0];
-    firstScript?.parentNode?.insertBefore(script, firstScript);
+  if (window.fbq) {
+    pixelInitialized = true;
+    pageViewTracked = true;
+    return;
   }
+
+  const n: any = function (...args: unknown[]) {
+    if (n.callMethod) {
+      n.callMethod(...args);
+    } else {
+      n.queue.push(args);
+    }
+  };
+  if (!window._fbq) window._fbq = n;
+  n.push = n;
+  n.loaded = true;
+  n.version = '2.0';
+  n.queue = [];
+  window.fbq = n;
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+  const firstScript = document.getElementsByTagName('script')[0];
+  firstScript?.parentNode?.insertBefore(script, firstScript);
 
   window.fbq?.('init', trimmedId);
   pixelInitialized = true;
@@ -68,11 +73,14 @@ export function trackPageAndViewContent(): void {
       pageViewTracked = true;
     }
 
-    window.fbq('track', 'ViewContent', {
-      content_name: PRODUCT_NAME,
-      content_type: 'product',
-      currency: PRODUCT_CURRENCY,
-    });
+    if (!viewContentTracked) {
+      window.fbq('track', 'ViewContent', {
+        content_name: PRODUCT_NAME,
+        content_type: 'product',
+        currency: PRODUCT_CURRENCY,
+      });
+      viewContentTracked = true;
+    }
   }
 }
 
